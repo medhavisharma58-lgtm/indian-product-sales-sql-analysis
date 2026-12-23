@@ -94,8 +94,7 @@ select top 1 sales_person, sum(sales_amount) as total_sales from sales group by 
 select order_id, sales_amount, case when sales_amount > 50000 then 'high' when sales_amount >= 20000 then 'medium' else 'low' end as sales_category from sales;
 
 -- q27. find orders where quantity is greater than 5.
-update sales set quantity = null where quantity='not available';
-select * from sales where quantity>5;
+select * from sales where quantity > 5;
 
 -- q28. check whether any duplicate order ids exist.
 select order_id, count(*) as duplicate_count from sales group by order_id having count(*) > 1;
